@@ -68,7 +68,7 @@
                         <goals><goal>enforce</goal></goals>
                         <configuration>
                             <rules>
-                                <requireJavaVersion><version>[25,27)</version></requireJavaVersion>
+                                <requireJavaVersion><version>[21,27)</version></requireJavaVersion>
                                 <requireMavenVersion><version>[3.9.0,4)</version></requireMavenVersion>
                             </rules>
                         </configuration>
