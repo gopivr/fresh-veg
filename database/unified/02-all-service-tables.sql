@@ -289,12 +289,12 @@ INSERT INTO catalog.categories (category_id, code, name) VALUES
  ('10000000-0000-0000-0000-000000000001', 'LEAFY-GREENS', 'Leafy Greens'),
  ('10000000-0000-0000-0000-000000000002', 'ROOT-VEGETABLES', 'Root Vegetables'),
  ('10000000-0000-0000-0000-000000000003', 'FRUIT-VEGETABLES', 'Fruit & Vegetables'),
- ('10000000-0000-0000-0000-000000000004', 'ORGANIC-HERBS', 'Organic Herbs')
+ ('10000000-0000-0000-0000-000000000004', 'FRESH-HERBS', 'Fresh Herbs')
 ON CONFLICT (category_id) DO NOTHING;
 
 INSERT INTO catalog.products (product_id, code, name, description, organic, status, attributes) VALUES
- ('20000000-0000-0000-0000-000000000001', 'FARM-SPINACH-01', 'Fresh Farm Spinach (Palak)', 'Organically grown, pesticide-free fresh farm spinach leaves.', true, 'ACTIVE', '{"origin": "Local Farm", "diet": "Organic"}'::jsonb),
- ('20000000-0000-0000-0000-000000000002', 'HYDROPONIC-TOMATO-01', 'Hydroponic Cherry Tomatoes', 'Crisp, sweet vine-ripened red cherry tomatoes.', true, 'ACTIVE', '{"origin": "Hydroponic Greenhouse", "diet": "Organic"}'::jsonb),
+ ('20000000-0000-0000-0000-000000000001', 'FARM-SPINACH-01', 'Fresh Farm Spinach (Palak)', 'Naturally grown, pesticide-free fresh farm spinach leaves.', true, 'ACTIVE', '{"origin": "Local Farm", "grade": "Farm Fresh"}'::jsonb),
+ ('20000000-0000-0000-0000-000000000002', 'HYDROPONIC-TOMATO-01', 'Hydroponic Cherry Tomatoes', 'Crisp, sweet vine-ripened red cherry tomatoes.', true, 'ACTIVE', '{"origin": "Hydroponic Greenhouse", "grade": "Farm Fresh"}'::jsonb),
  ('20000000-0000-0000-0000-000000000003', 'ORANGE-CARROTS-01', 'Ooty Orange Carrots', 'Sweet, crunchy farm fresh orange carrots rich in vitamin A.', false, 'ACTIVE', '{"origin": "Ooty Valley"}'::jsonb)
 ON CONFLICT (product_id) DO NOTHING;
 
@@ -311,7 +311,7 @@ INSERT INTO catalog.product_categories (product_category_id, product_id, categor
 ON CONFLICT (product_category_id) DO NOTHING;
 
 INSERT INTO catalog.product_images (image_id, product_id, url, alt_text, position) VALUES
- ('23000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000001', 'https://images.unsplash.com/photo-1576045057995-568f588f82fb', 'Fresh Organic Spinach', 0),
+ ('23000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000001', 'https://images.unsplash.com/photo-1576045057995-568f588f82fb', 'Fresh Farm Spinach', 0),
  ('23000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000002', 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea', 'Cherry Tomatoes on Vine', 0),
  ('23000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-000000000003', 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37', 'Fresh Orange Carrots', 0)
 ON CONFLICT (image_id) DO NOTHING;

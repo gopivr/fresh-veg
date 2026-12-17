@@ -1,4 +1,4 @@
-FROM maven:3.9.10-eclipse-temurin-25 AS build
+FROM maven:3.9.11-eclipse-temurin-25 AS build
 WORKDIR /workspace
 COPY . .
 RUN mvn -pl supply-service -am package -DskipTests
